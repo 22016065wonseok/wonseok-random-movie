@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>오늘 뭐 볼까?</title>
+    <style>
+        :root { --bg-color: #0f0f0f; --card-bg: #1e1e1e; --accent-color: #e50914; --text-primary: #ffffff; --text-secondary: #b3b3b3; }
+        body { background-color: var(--bg-color); color: var(--text-primary); font-family: sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .container { width: 90%; max-width: 500px; text-align: center; padding: 20px; }
+        h1 { color: var(--accent-color); font-size: 2.2rem; margin-bottom: 20px; }
+        .card { background-color: var(--card-bg); border-radius: 15px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); margin-bottom: 20px; }
+        select { width: 100%; padding: 12px; border-radius: 8px; background: #333; color: white; border: none; margin-bottom: 20px; }
+        button { width: 100%; padding: 15px; border-radius: 8px; border: none; background-color: var(--accent-color); color: white; font-weight: bold; font-size: 1.1rem; cursor: pointer; transition: 0.2s; }
+        button:hover { transform: scale(1.02); background-color: #ff0a16; }
+        #result { margin-top: 20px; text-align: left; display: none; border-left: 5px solid var(--accent-color); }
+        .res-title { font-size: 1.4rem; color: var(--accent-color); font-weight: bold; margin-bottom: 10px; }
+        .res-story { line-height: 1.6; font-size: 0.95rem; color: var(--text-secondary); }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>오늘 뭐 볼까? 🍿</h1>
+    <div class="card">
+        <label style="display:block; margin-bottom:10px;">보고 싶은 장르를 선택하세요</label>
+        <select id="genreSelect">
+            <option value="전체">전체보기</option>
+            <option value="액션">액션</option>
+            <option value="로맨스">로맨스</option>
+            <option value="코미디">코미디</option>
+            <option value="공포">공포/스릴러</option>
+            <option value="애니메이션">애니메이션</option>
+        </select>
+        <button onclick="recommend()">추천 영화 보기</button>
+    </div>
+    <div id="result" class="card">
+        <div id="movieTitle" class="res-title"></div>
+        <div id="movieStory" class="res-story"></div>
+    </div>
+</div>
+<script>
+    const movies = [
+        { title: "매드맥스: 분노의 도로", genre: "액션", story: "멸망한 세상, 생존을 위한 광란의 카체이싱!" },
+        { title: "존 윅", genre: "액션", story: "건드리지 말아야 할 남자의 거침없는 복수극." },
+        { title: "라라랜드", genre: "로맨스", story: "꿈을 꾸는 사람들을 위한 별들의 도시 이야기." },
+        { title: "어바웃 타임", genre: "로맨스", story: "사랑을 위해 시간을 되돌리는 특별한 로맨스." },
+        { title: "극한직업", genre: "코미디", story: "낮에는 치킨 장사, 밤에는 잠복근무! 통쾌한 수사극." },
+        { title: "행오버", genre: "코미디", story: "총각파티 후 사라진 기억과 신랑을 찾아라!" },
+        { title: "컨저링", genre: "공포", story: "실화 바탕의 소름 끼치는 퇴마 이야기." },
+        { title: "기생충", genre: "공포", story: "두 가족의 만남이 불러온 예상치 못한 비극." },
+        { title: "센과 치히로의 행방불명", genre: "애니메이션", story: "신비로운 세계에 발을 들인 소녀의 모험." },
+        { title: "너의 이름은.", genre: "애니메이션", story: "꿈속에서 몸이 뒤바뀐 소년과 소녀의 기적." }
+    ];
+    function recommend() {
+        const sel = document.getElementById("genreSelect").value;
+        const filtered = sel === "전체" ? movies : movies.filter(m => m.genre === sel);
+        const movie = filtered[Math.floor(Math.random() * filtered.length)];
+        document.getElementById("movieTitle").innerText = "🎬 " + movie.title;
+        document.getElementById("movieStory").innerText = movie.story;
+        document.getElementById("result").style.display = "block";
+    }
+</script>
+</body>
+</html>
